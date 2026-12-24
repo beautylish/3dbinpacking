@@ -1,5 +1,5 @@
 from .constants import RotationType, Axis
-from .auxiliary_methods import intersect, set_to_decimal
+from .auxiliary_methods import get_rounded_volume, intersect, set_to_decimal
 
 DEFAULT_NUMBER_OF_DECIMALS = 3
 START_POSITION = [0, 0, 0]
@@ -99,6 +99,18 @@ class Bin:
             total_weight += item.weight
 
         return set_to_decimal(total_weight, self.number_of_decimals)
+
+    def has_volume_for(self, items, number_of_decimals=DEFAULT_NUMBER_OF_DECIMALS):
+        """Return False when the items together have more volume than the bin.
+
+        The dimensions are rounded as in `Packer.pack`, so an exact fit returns True. True
+        does not mean that the items fit, because their shapes can leave empty space.
+        """
+        items_volume = sum(
+            get_rounded_volume(item, number_of_decimals) for item in items
+        )
+
+        return items_volume <= get_rounded_volume(self, number_of_decimals)
 
     def put_item(self, item, pivot):
         fit = False

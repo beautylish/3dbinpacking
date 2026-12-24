@@ -26,3 +26,12 @@ def set_to_decimal(value, number_of_decimals):
     number_of_decimals = get_limit_number_of_decimals(number_of_decimals)
 
     return Decimal(value).quantize(number_of_decimals)
+
+
+def get_rounded_volume(item_or_bin, number_of_decimals):
+    """Return the exact volume, after rounding each dimension."""
+    return (
+        set_to_decimal(item_or_bin.width, number_of_decimals)
+        * set_to_decimal(item_or_bin.height, number_of_decimals)
+        * set_to_decimal(item_or_bin.depth, number_of_decimals)
+    )
