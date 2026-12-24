@@ -18,8 +18,10 @@
 
 ## Install
 
+Install it from this repository. The `py3dbp` package on PyPI is the original project, without the changes in this fork.
+
 ```
-pip install py3dbp
+pip install "py3dbp @ git+https://github.com/beautylish/3dbinpacking"
 ```
 
 ## Basic Explanation
@@ -91,7 +93,7 @@ for b in packer.bins:
 ```
 
 ## Latest Stable Version
-    py3dbp==1.1.2
+    py3dbp 1.2.0
 
 ## Versioning
 - **1.x**
