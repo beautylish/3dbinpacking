@@ -189,8 +189,24 @@ class Packer:
             bin.unfitted_items.append(item)
 
     def pack(
-        self, distribute_items=False, number_of_decimals=DEFAULT_NUMBER_OF_DECIMALS
+        self,
+        distribute_items=False,
+        number_of_decimals=DEFAULT_NUMBER_OF_DECIMALS,
+        stop_on_unfitted=False,
     ):
+        """Pack the items into each bin, in the order they were added.
+
+        Parameters
+        ----------
+        distribute_items : bool
+            Put each item in one bin only, instead of trying all the items in every bin.
+        number_of_decimals : int
+            The number of decimals to round the dimensions and weights to.
+        stop_on_unfitted : bool
+            Stop packing a bin at the first item that does not fit. `unfitted_items` then
+            contains only that item. Use it when a bin is useful only if all the items
+            fit.
+        """
         for bin in self.bins:
             bin.format_numbers(number_of_decimals)
 
@@ -200,6 +216,9 @@ class Packer:
         for bin in self.bins:
             for item in self.items:
                 self.pack_to_bin(bin, item)
+
+                if stop_on_unfitted and bin.unfitted_items:
+                    break
 
             if distribute_items:
                 for item in bin.items:
