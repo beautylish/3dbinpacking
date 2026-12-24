@@ -1,27 +1,20 @@
 from decimal import Decimal
-from .constants import Axis
-
-
-def rect_intersect(item1, item2, x, y):
-    d1 = item1.get_dimension()
-    d2 = item2.get_dimension()
-
-    cx1 = item1.position[x] + d1[x] / 2
-    cy1 = item1.position[y] + d1[y] / 2
-    cx2 = item2.position[x] + d2[x] / 2
-    cy2 = item2.position[y] + d2[y] / 2
-
-    ix = max(cx1, cx2) - min(cx1, cx2)
-    iy = max(cy1, cy2) - min(cy1, cy2)
-
-    return ix < (d1[x] + d2[x]) / 2 and iy < (d1[y] + d2[y]) / 2
 
 
 def intersect(item1, item2):
+    """Return True when the items overlap. Items that only touch do not overlap."""
+    x1, y1, z1 = item1.position
+    x2, y2, z2 = item2.position
+    width1, height1, depth1 = item1.get_dimension()
+    width2, height2, depth2 = item2.get_dimension()
+
     return (
-        rect_intersect(item1, item2, Axis.WIDTH, Axis.HEIGHT)
-        and rect_intersect(item1, item2, Axis.HEIGHT, Axis.DEPTH)
-        and rect_intersect(item1, item2, Axis.WIDTH, Axis.DEPTH)
+        x1 < x2 + width2
+        and x2 < x1 + width1
+        and y1 < y2 + height2
+        and y2 < y1 + height1
+        and z1 < z2 + depth2
+        and z2 < z1 + depth1
     )
 
 
