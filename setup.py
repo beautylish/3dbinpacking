@@ -5,7 +5,7 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
     name='py3dbp',
-    version='1.1.2',
+    version='1.2.0',
     author="Juan Cho",
     author_email="juanperez@gmail.com",
     description="3D Bin Packing",
